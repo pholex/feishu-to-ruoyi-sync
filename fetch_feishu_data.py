@@ -293,6 +293,12 @@ def export_to_csv(users, dept_map):
             if user.get("employee_type") in [3, 4, 5]:
                 continue
             
+            # 排除测试/功能性账号（名字含"账号"或"测试"字样）
+            user_name = user.get("name", "")
+            if "账号" in user_name or "测试" in user_name:
+                print(f"⏭ 跳过测试/功能账号: {user_name} (工号: {user.get('employee_no', '')})")
+                continue
+            
             user_id = user.get("user_id", "")
             open_id = user.get("open_id", "")
             union_id = user.get("union_id", "")
