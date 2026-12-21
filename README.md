@@ -35,7 +35,7 @@ CREATE INDEX idx_sys_user_feishu_union_id ON sys_user(feishu_union_id);
 
 1. 访问 [飞书开放平台](https://open.feishu.cn/) 创建企业自建应用
 2. 获取 App ID 和 App Secret
-3. 添加以下权限（应用权限-租户级别）：
+3. 将应用的通讯录权限范围设为全员，并开通以下租户级应用权限。
 
 ```json
 {
@@ -52,6 +52,7 @@ CREATE INDEX idx_sys_user_feishu_union_id ON sys_user(feishu_union_id);
       "directory:department.count:read",
       "directory:department.status:read",
       "directory:department:list",
+      "directory:employee:list",
       "tenant:tenant:readonly"
     ],
     "user": []
@@ -110,9 +111,13 @@ python3 sync_to_ruoyi_db.py
 - 输出文件保存在 `./output/` 目录
 - 支持青龙面板定时任务，同步完成后会自动发送系统通知
 
+## 变更记录
+
+- 1.0.1（2026-12-21）拉取飞书数据时，按 `open_id` 核对真人名单，按 `is_agent` 排除 AI 同事。部门 CSV 排除 AI 同事默认部门。必要接口失败或名单不一致时停止导出并清理两份 CSV。
+
 ## 联系方式
 
 - Email: pholex@gmail.com
 
 ---
-最后更新: 2025-12-19
+最后更新: 2026-12-21
